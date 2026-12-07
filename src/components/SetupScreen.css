@@ -1,0 +1,97 @@
+.setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2.5rem);
+  min-height: 100dvh;
+  padding: clamp(1.5rem, 4vh, 3rem) var(--gutter);
+  text-align: center;
+}
+
+.setup__tagline {
+  max-width: 40ch;
+  color: var(--snow-dim);
+  font-size: var(--step-1);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.setup__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+  width: min(900px, 100%);
+}
+
+.setup__teams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.setup__legend {
+  margin-bottom: 0.75rem;
+  color: var(--snow-dim);
+  font-weight: 600;
+}
+
+.setup__team input {
+  width: 100%;
+  padding: 0.7em 0.9em;
+  border: 2px solid var(--snow-faint);
+  border-top: 6px solid var(--team);
+  border-radius: 12px;
+  background: var(--pine-800);
+  font-size: var(--step-1);
+  font-weight: 700;
+  text-align: center;
+}
+
+.setup__team input:focus-visible {
+  border-color: var(--team);
+  outline-offset: 2px;
+}
+
+.setup__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  color: var(--snow-dim);
+}
+
+.setup__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.setup__option input[type='checkbox'] {
+  width: 1.2em;
+  height: 1.2em;
+  accent-color: var(--gold);
+}
+
+.setup__option select {
+  padding: 0.35em 0.6em;
+  border: 2px solid var(--snow-faint);
+  border-radius: 8px;
+  background: var(--pine-800);
+}
+
+.setup__start {
+  padding: 0.8em 2.4em;
+  font-size: var(--step-1);
+}
+
+@media (max-width: 720px) {
+  .setup__teams {
+    grid-template-columns: 1fr;
+  }
+}

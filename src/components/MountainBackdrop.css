@@ -1,0 +1,31 @@
+/* Sits behind all content (but over the page background), along the bottom of the screen. */
+.mountain-backdrop {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 34vh;
+  pointer-events: none;
+}
+
+.mountain-backdrop__far {
+  fill: var(--pine-700);
+  opacity: 0.55;
+}
+
+.mountain-backdrop__caps {
+  fill: var(--snow);
+  opacity: 0.16;
+}
+
+.mountain-backdrop__near {
+  fill: var(--pine-800);
+  opacity: 0.85;
+}
+
+.mountain-backdrop__snow {
+  fill: var(--snow);
+  opacity: 0.06;
+}

@@ -1,0 +1,17 @@
+/* Trivia Crack: each subject's color, shared by the TV and the phones. */
+
+.crack--math {
+  --subject: #4f8cff;
+}
+
+.crack--science {
+  --subject: #3ddc84;
+}
+
+.crack--geography {
+  --subject: #2bb3e0;
+}
+
+.crack--history {
+  --subject: #e8a84b;
+}

@@ -1,0 +1,283 @@
+.sled-run {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 0.6rem;
+}
+
+.sled-run__count {
+  justify-self: end;
+  color: var(--snow-muted);
+}
+
+.sled-run__question {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+/* ---------- Intro ---------- */
+
+.sled-run__title {
+  color: var(--snow);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow:
+    0.04em 0.04em 0 var(--cranberry),
+    0.08em 0.08em 0 var(--gold);
+  rotate: -2deg;
+  animation: pop-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+.sled-intro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: min(1000px, 100%);
+  margin: 0 auto;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.sled-intro li {
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--snow-faint);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.25);
+  color: var(--snow-dim);
+  font-size: var(--step-0);
+  line-height: 1.35;
+  counter-increment: step;
+}
+
+.sled-intro li::before {
+  content: counter(step);
+  display: block;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+}
+
+/* ---------- Race board ---------- */
+
+.race-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: min(1000px, 100%);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.race-board__team {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid color-mix(in srgb, var(--team) 60%, transparent);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.race-board__name {
+  overflow: hidden;
+  color: var(--team);
+  font-size: var(--step-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.race-board__total {
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.race-board__status,
+.race-board__run {
+  grid-column: 1 / -1;
+  color: var(--snow-dim);
+  font-size: var(--step--1);
+}
+
+.race-board__run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.5rem;
+  animation: fade-in 300ms ease-out both;
+}
+
+.race-board__answer {
+  color: var(--snow);
+  font-size: var(--step-0);
+}
+
+.race-board__team--hidden {
+  border-style: dashed;
+  background: repeating-linear-gradient(135deg, rgb(184 33 59 / 0.18) 0 12px, rgb(166 28 52 / 0.1) 12px 24px);
+}
+
+/* The answer shows at once; the trail rating and new total land as the sled stops. */
+.race-board__landing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  animation: pop-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+  animation-delay: var(--slide-ms);
+}
+
+.race-board__total--landing {
+  animation: pop-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+  animation-delay: var(--slide-ms);
+}
+
+.race-board__run--wipeout .race-board__answer,
+.race-board__run--empty .race-board__answer {
+  color: var(--snow-muted);
+}
+
+/* ---------- Mountain ---------- */
+
+.sled-run__hill {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  justify-items: center;
+  min-height: 0;
+}
+
+.mountain {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+}
+
+.mountain__moon {
+  fill: var(--snow);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 18px rgb(251 250 247 / 0.45));
+}
+
+.mountain__range {
+  fill: var(--pine-600);
+  opacity: 0.85;
+}
+
+.mountain__ridge {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.mountain__tree {
+  fill: var(--pine-700);
+}
+
+.mountain__label {
+  fill: var(--pine-900);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mountain__label {
+  fill: var(--snow);
+  paint-order: stroke;
+  stroke: var(--pine-900);
+  stroke-width: 4px;
+}
+
+.trail-sign {
+  flex: none;
+}
+
+.sled-run__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 0;
+  text-align: center;
+}
+
+.sled-run__run {
+  color: var(--snow-muted);
+  font-weight: 700;
+}
+
+.sled-run__prompt {
+  max-width: 34ch;
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+
+/* ---------- Final standings ---------- */
+
+.sled-final {
+  display: grid;
+  gap: 0.5rem;
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.sled-final__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.65rem 1.1rem;
+  border-left: 8px solid var(--team);
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.25);
+  text-align: left;
+}
+
+.sled-final__row:first-child {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 60%, transparent);
+}
+
+.sled-final__team {
+  overflow: hidden;
+  font-size: var(--step-1);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sled-final__total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sled-final__share {
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.sled-final__points {
+  color: var(--team);
+  font-size: var(--step-2);
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  .sled-final__row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .sled-final__total {
+    grid-row: 2;
+  }
+}

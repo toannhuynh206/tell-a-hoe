@@ -1,0 +1,286 @@
+.tens {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.tens__state {
+  justify-self: end;
+  color: var(--snow-muted);
+}
+
+.tens__heading {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.tens__title {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+}
+
+.tens__prompt {
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.tens__rules {
+  max-width: 52ch;
+  color: var(--snow-dim);
+  font-size: var(--step-1);
+}
+
+.tens__winner {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  animation: pop-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+.tens__teams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tens-team {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid color-mix(in srgb, var(--team) 55%, transparent);
+  border-radius: 16px;
+  background: rgb(0 0 0 / 0.25);
+  transition: opacity 300ms;
+}
+
+.tens-team--out {
+  opacity: 0.5;
+}
+
+.tens-team--won {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--pine-900), 0 0 0 6px var(--gold);
+}
+
+.tens-team__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.tens-team__name {
+  color: var(--team);
+  font-size: var(--step-1);
+}
+
+.tens-team__count {
+  font-size: var(--step-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tens-team__slots {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tens-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.9rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.tens-slot--found {
+  background: color-mix(in srgb, var(--team) 32%, transparent);
+  animation: pop-in 380ms cubic-bezier(0.2, 0.9, 0.3, 1.5);
+}
+
+.tens-slot__rank {
+  width: 1.4rem;
+  color: var(--snow-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tens-slot__text {
+  overflow: hidden;
+  color: var(--snow);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tens-slot--found .tens-slot__text {
+  color: var(--snow);
+}
+
+.tens-team__lives {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--step-1);
+}
+
+.tens-life {
+  color: var(--cranberry-bright);
+}
+
+.tens-life--lost {
+  color: var(--snow-faint);
+}
+
+.tens-team__out {
+  margin-left: auto;
+  color: var(--snow-dim);
+  font-size: var(--step-0);
+}
+
+@media (max-width: 720px) {
+  .tens__teams {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- How to play (before the round starts) ---------- */
+
+.tens-howto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: 0.5rem;
+}
+
+.tens-howto__steps {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.tens-howto__steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--snow);
+  font-size: var(--step-1);
+  line-height: 1.25;
+  counter-increment: step;
+}
+
+.tens-howto__steps li::before {
+  display: grid;
+  flex: none;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: var(--cranberry);
+  font-family: var(--font-display);
+  font-size: 0.85em;
+  place-items: center;
+  content: counter(step);
+}
+
+.tens-howto__steps strong {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+/* A pretend phone. */
+.tens-howto__phone {
+  display: grid;
+  gap: 0.6rem;
+  width: 17rem;
+  margin: 0;
+  padding: 1.2rem 1.1rem 1rem;
+  border: 3px solid var(--snow-faint);
+  border-radius: 28px;
+  background: var(--pine-950);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+}
+
+.tens-howto__status {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+}
+
+.tens-howto__label {
+  color: var(--snow);
+  font-size: var(--step-0);
+}
+
+.tens-howto__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tens-howto__chip {
+  padding: 0.5em 0.6em;
+  border: 2px solid rgb(255 255 255 / 0.14);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--snow-muted);
+  font-size: var(--step-0);
+}
+
+.tens-howto__chip--picked {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+  color: var(--snow);
+  font-weight: 700;
+}
+
+.tens-howto__lock {
+  padding: 0.6em;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--pine-950);
+  font-size: var(--step-1);
+  text-align: center;
+  animation: tens-lock-pulse 1.4s ease-in-out infinite;
+}
+
+.tens-howto__tap {
+  color: var(--gold);
+  font-size: var(--step-0);
+  text-align: center;
+}
+
+@keyframes tens-lock-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(233 185 73 / 0.6);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgb(233 185 73 / 0);
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tens-howto__lock {
+    animation: none;
+  }
+}

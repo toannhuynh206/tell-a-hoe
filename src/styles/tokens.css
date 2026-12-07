@@ -1,0 +1,40 @@
+:root {
+  /* Evergreen night, cranberry wrapping paper, gold ribbon, fresh snow. */
+  --pine-950: #071a13;
+  --pine-900: #0a2219;
+  --pine-800: #0e2a1f;
+  --pine-700: #163d2e;
+  --pine-600: #1f5040;
+
+  --cranberry: #b8213b;
+  --cranberry-stripe: #a61c34;
+  --cranberry-edge: #6e1224;
+  --cranberry-bright: #e0475f;
+
+  --correct: #3ddc84;
+  --gold: #e9b949;
+  --gold-deep: #b88a24;
+
+  --snow: #fbfaf7;
+  --snow-dim: rgb(251 250 247 / 0.72);
+  --snow-muted: rgb(251 250 247 / 0.5);
+  --snow-faint: rgb(251 250 247 / 0.14);
+
+  --font-display: 'Shrikhand', 'Georgia', serif;
+  /* A storybook serif for everything else; it has one weight, so hierarchy comes from size and color. */
+  --font-ui: 'Young Serif', 'Georgia', serif;
+
+  /* Type scale (perfect fourth, 1.333) */
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.4rem;
+  --step-2: 1.875rem;
+  --step-3: 2.5rem;
+  --step-4: 3.33rem;
+
+  --radius-tile: 12px;
+  --radius-panel: 20px;
+  --gutter: clamp(12px, 2vw, 28px);
+
+  color-scheme: dark;
+}

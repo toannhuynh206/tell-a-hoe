@@ -1,0 +1,145 @@
+.join {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--snow-faint);
+  border-radius: var(--radius-panel);
+  background: rgb(7 26 19 / 0.75);
+  text-align: left;
+}
+
+.join--unavailable {
+  display: block;
+  color: var(--snow-dim);
+  text-align: center;
+}
+
+.join__qr {
+  width: clamp(120px, 14vw, 180px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--snow);
+}
+
+.join__text {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.join__title {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.join__url {
+  color: var(--gold);
+  font-size: var(--step-1);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.join__note {
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+}
+
+.join__teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.join__team {
+  padding: 0.15em 0.7em;
+  border: 1px solid color-mix(in srgb, var(--team) 50%, transparent);
+  border-radius: 999px;
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.join__team--on {
+  background: var(--team);
+  color: var(--pine-950);
+}
+
+.join__remote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--snow-faint);
+}
+
+.join__remote-status {
+  font-weight: 700;
+}
+
+.join__remote-url {
+  max-width: 28ch;
+  color: var(--snow-muted);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.join__practice {
+  justify-self: start;
+  margin-top: 0.4rem;
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+}
+
+.join__qr--small {
+  width: clamp(96px, 9vw, 130px);
+}
+
+.join-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: rgb(4 16 11 / 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.join-overlay__inner {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+@media (max-width: 720px) {
+  .join {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .join__teams {
+    justify-content: center;
+  }
+}
+
+.replaced {
+  max-width: 34rem;
+  text-align: center;
+}
+
+.replaced__title {
+  color: var(--gold);
+  font-size: var(--step-2);
+}
+
+.replaced__text {
+  color: var(--snow-dim);
+}

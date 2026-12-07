@@ -1,0 +1,138 @@
+/* ---------- The journey map (a route across Europe) ---------- */
+
+.journey {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+}
+
+.journey--loading {
+  aspect-ratio: 1000 / 640;
+  background: #10324a;
+}
+
+.journey__sea {
+  fill: #10324a;
+}
+
+.journey__country {
+  fill: #2b5a43;
+  stroke: #10324a;
+  stroke-width: 1;
+}
+
+/* A stop lights up gold when the traveler gets there. */
+.journey__country--stop {
+  animation: journey-light 600ms ease-out both;
+  animation-delay: var(--at);
+}
+
+.journey__leg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: journey-draw var(--hop) linear forwards;
+  animation-delay: var(--from);
+}
+
+.journey__stop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: journey-pin 450ms cubic-bezier(0.2, 0.9, 0.3, 1.6) forwards;
+  animation-delay: var(--at);
+}
+
+.journey__stop circle {
+  fill: var(--cranberry-bright, #e35d6a);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.journey__number {
+  fill: #fff;
+  font-family: var(--font-display);
+  font-size: 17px;
+  text-anchor: middle;
+}
+
+.journey__name {
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #10324a;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-anchor: middle;
+}
+
+.journey__name--left {
+  text-anchor: end;
+}
+
+.journey__name--right {
+  text-anchor: start;
+}
+
+.journey__traveler circle {
+  fill: #fff;
+  stroke: var(--gold);
+  stroke-width: 3;
+}
+
+/* The car emoji faces left; flip it so it drives east. */
+.journey__traveler text {
+  font-size: 18px;
+  text-anchor: middle;
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.journey__fallback {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  text-align: center;
+}
+
+@keyframes journey-light {
+  from {
+    fill: #2b5a43;
+  }
+
+  to {
+    fill: #e9b949;
+  }
+}
+
+@keyframes journey-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes journey-pin {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey__country--stop,
+  .journey__leg,
+  .journey__stop {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}

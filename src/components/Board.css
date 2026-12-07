@@ -1,0 +1,317 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: auto repeat(var(--rows), minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 16px);
+  min-height: 0;
+}
+
+.board__column {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+}
+
+.board__category {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0.25rem 0.35rem;
+  text-align: center;
+}
+
+.board__category h2 {
+  font-size: clamp(1rem, 1.9vw, 1.7rem);
+  font-weight: 750;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.board__category p {
+  margin-top: 0.2rem;
+  color: var(--snow-muted);
+  font-size: clamp(0.75rem, 1vw, 0.95rem);
+}
+
+/* ---------- Tiles: wrapped presents ---------- */
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  border-radius: var(--radius-tile);
+}
+
+/* Holds the entrance animation, separate from the present's own hover animation. */
+.tile-slot {
+  display: grid;
+  min-height: 0;
+  animation: tile-drop 520ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  animation-delay: calc(var(--delay) * 35ms);
+}
+
+.tile--wrapped {
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--cranberry) 0 14px,
+    var(--cranberry-stripe) 14px 28px
+  );
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.18),
+    0 6px 0 var(--cranberry-edge),
+    0 10px 18px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+  transition: transform 140ms, box-shadow 140ms;
+}
+
+.tile--wrapped:hover {
+  transform: translateY(-3px);
+  animation: tile-wiggle 380ms ease-in-out;
+}
+
+.tile--wrapped:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.18),
+    0 2px 0 var(--cranberry-edge),
+    0 4px 8px rgb(0 0 0 / 0.3);
+}
+
+.tile__ribbon {
+  position: absolute;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-deep) inset;
+}
+
+.tile__ribbon--v {
+  inset: 0 auto 0 50%;
+  width: 12%;
+  transform: translateX(-50%);
+}
+
+.tile__ribbon--h {
+  inset: 50% 0 auto 0;
+  height: 16%;
+  transform: translateY(-50%);
+}
+
+/* The gift tag carries the value; it sits on the ribbon knot so it reads from across the room. */
+.tile__tag {
+  position: relative;
+  padding: 0.12em 0.55em;
+  border-radius: 10px;
+  background: var(--snow);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
+  color: var(--pine-900);
+  font-size: clamp(1.4rem, 3.2vw, 3rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tile--opened {
+  --paper: var(--cranberry);
+  --paper-stripe: var(--cranberry-stripe);
+}
+
+/* Nobody won it: the box sits empty and faded. */
+.tile--empty {
+  opacity: 0.55;
+  filter: saturate(0.35);
+}
+
+.gift__box,
+.gift__lid {
+  position: absolute;
+  background: repeating-linear-gradient(135deg, var(--paper) 0 12px, var(--paper-stripe) 12px 24px);
+}
+
+.gift__box {
+  right: 16%;
+  bottom: 5%;
+  left: 16%;
+  height: 54%;
+  border-radius: 3px 3px 10px 10px;
+  box-shadow:
+    inset 0 9px 0 rgb(0 0 0 / 0.38),
+    0 5px 0 var(--cranberry-edge),
+    0 8px 14px rgb(0 0 0 / 0.3);
+  transform-origin: bottom center;
+}
+
+.gift__lid {
+  top: 4%;
+  right: 3%;
+  width: 34%;
+  height: 22%;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.18),
+    0 4px 0 var(--cranberry-edge);
+  rotate: 16deg;
+}
+
+.gift__ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 11%;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-deep) inset;
+  translate: -50% 0;
+}
+
+/* Two gold loops sitting on the lid. */
+.gift__bow {
+  position: absolute;
+  bottom: 88%;
+  left: 50%;
+  width: 46%;
+  height: 80%;
+  translate: -50% 0;
+}
+
+.gift__bow::before,
+.gift__bow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  height: 100%;
+  border: 4px solid var(--gold);
+  border-radius: 50% 50% 10% 50%;
+}
+
+.gift__bow::before {
+  left: 0;
+  rotate: -18deg;
+}
+
+.gift__bow::after {
+  right: 0;
+  border-radius: 50% 50% 50% 10%;
+  rotate: 18deg;
+}
+
+/* Tissue paper puffing out of the open box, in the winning team's color. */
+.gift__tissue {
+  position: absolute;
+  right: 21%;
+  bottom: calc(5% + 54% - 8px);
+  left: 21%;
+  height: 32%;
+  background: var(--team);
+  clip-path: polygon(0 100%, 7% 35%, 18% 78%, 31% 4%, 45% 66%, 58% 0, 72% 70%, 85% 22%, 100% 100%);
+  transform-origin: bottom center;
+}
+
+.gift__tag {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  display: grid;
+  max-width: 62%;
+  padding: 0.15em 0.65em 0.2em;
+  border-top: 4px solid var(--team, var(--snow-muted));
+  border-radius: 8px;
+  background: var(--snow);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
+  color: var(--pine-900);
+  line-height: 1.1;
+  text-align: center;
+  translate: -50% 0;
+}
+
+.gift__value {
+  color: var(--snow-muted);
+  color: rgb(10 34 25 / 0.55);
+  font-size: clamp(0.65rem, 0.9vw, 0.85rem);
+  text-decoration: line-through;
+}
+
+.gift__winner {
+  overflow: hidden;
+  font-size: clamp(0.75rem, 1.25vw, 1.15rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The unwrap: lid pops off the box and lands leaning on it, tissue springs up, box settles. */
+.tile--unwrapping .gift__lid {
+  animation: lid-off 760ms cubic-bezier(0.3, 0.8, 0.35, 1.05) both;
+}
+
+.tile--unwrapping .gift__tissue {
+  animation: tissue-up 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 260ms both;
+}
+
+.tile--unwrapping .gift__box {
+  animation: box-settle 520ms ease-out 120ms both;
+}
+
+.tile--unwrapping .gift__tag {
+  animation: tag-swing 600ms cubic-bezier(0.3, 1.4, 0.5, 1) 380ms both;
+}
+
+@keyframes lid-off {
+  0% {
+    rotate: 0deg;
+    translate: -88% 175%;
+  }
+  45% {
+    rotate: -14deg;
+    translate: -50% -55%;
+  }
+  100% {
+    rotate: 16deg;
+    translate: 0 0;
+  }
+}
+
+@keyframes tissue-up {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes box-settle {
+  30% {
+    scale: 1.04 0.93;
+  }
+  65% {
+    scale: 0.98 1.03;
+  }
+}
+
+@keyframes tag-swing {
+  from {
+    opacity: 0;
+    rotate: -12deg;
+  }
+}
+
+@keyframes tile-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.92);
+  }
+}
+
+@keyframes tile-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: -2deg;
+  }
+  65% {
+    rotate: 2deg;
+  }
+}

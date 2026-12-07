@@ -1,0 +1,411 @@
+/* ---------- Trivia Crack ---------- */
+
+.crack {
+  position: relative;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* ---------- A route reveal: the map takes over the screen while the traveler drives it ---------- */
+
+.crack-journey {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 0%, var(--pine-700), var(--pine-900) 70%);
+  animation: fade-in 300ms ease-out both;
+}
+
+.crack-journey__map {
+  width: min(100%, calc((100dvh - 19rem) * 1.5625));
+  min-height: 0;
+  aspect-ratio: 1000 / 640;
+}
+
+.crack-journey__route {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+
+
+.crack__state {
+  justify-self: end;
+  color: var(--snow-muted);
+}
+
+/* ---------- Before the round: the cast, then the rules ---------- */
+
+.crack__intro {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.75rem, 2.2vh, 1.5rem);
+  text-align: center;
+}
+
+.crack__title {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0.05em 0.05em 0 var(--cranberry-edge);
+}
+
+.crack-cast {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 2rem);
+  width: min(900px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crack-cast__member {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  animation: pop-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+
+.crack-cast__member .buddy {
+  width: clamp(80px, min(14vw, 20vh), 160px);
+  filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--subject) 45%, transparent));
+}
+
+.crack-cast__name {
+  color: var(--subject);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+.crack-cast__subject {
+  color: var(--snow-muted);
+  font-size: var(--step-0);
+}
+
+.crack-rules {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 60ch;
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--snow);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  text-align: left;
+}
+
+.crack-rules strong {
+  color: var(--gold);
+}
+
+.crack__ready {
+  color: var(--snow-dim);
+  font-size: var(--step-1);
+}
+
+/* ---------- The four cards ---------- */
+
+.crack__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(0.6rem, 1.4vw, 1rem);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crack-card {
+  display: grid;
+  grid-template-columns: clamp(64px, min(9vw, 13vh), 120px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  min-height: 0;
+  padding: clamp(0.6rem, 1.2vw, 1rem);
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--subject) 60%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--subject) 22%, transparent), rgb(0 0 0 / 0.25) 70%);
+  transition:
+    border-color 300ms,
+    box-shadow 300ms;
+}
+
+.crack-card--next {
+  box-shadow: 0 0 0 3px var(--pine-900), 0 0 0 6px var(--gold);
+}
+
+/* A snagged subject glows in the winning team's color. */
+.crack-card--won {
+  border-color: var(--team);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--team) 45%, transparent);
+}
+
+.crack-card__buddy {
+  width: 100%;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35));
+}
+
+.crack-card__body {
+  display: grid;
+  align-content: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.crack-card__subject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--subject);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1;
+}
+
+.crack-card__points {
+  padding: 0.1em 0.45em;
+  border-radius: 999px;
+  background: var(--subject);
+  color: var(--pine-950);
+  font-size: 0.75em;
+}
+
+.crack-card__up {
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crack-card__prompt {
+  color: var(--snow);
+  font-size: clamp(1rem, 1.9vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.crack-card--revealed .crack-card__prompt {
+  color: var(--snow-dim);
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+}
+
+.crack-card__answer {
+  color: var(--gold);
+  font-size: clamp(1.1rem, 2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  animation: pop-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+
+.crack-card__answer--long {
+  font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+}
+
+.crack-card__answer span {
+  color: var(--snow-muted);
+  font-size: 0.6em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crack-card__teams {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+}
+
+.crack-card__teams li {
+  display: grid;
+  grid-template-columns: 1.2em auto minmax(0, 1fr);
+  gap: 0.4rem;
+  color: var(--snow-muted);
+}
+
+.crack-card__teams .crack-card__team--won {
+  color: var(--snow);
+  font-weight: 700;
+}
+
+.crack-card__mark {
+  color: var(--team);
+  font-weight: 700;
+}
+
+.crack-card__team {
+  color: var(--team);
+}
+
+.crack-card__said {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crack-card__result {
+  color: var(--team, var(--snow-muted));
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  line-height: 1;
+  animation: pop-in 500ms 200ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+
+.crack-card:not(.crack-card--won) .crack-card__result {
+  color: var(--snow-muted);
+}
+
+/* ---------- Footer: who's locked in, then what each team won ---------- */
+
+.crack-locks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crack-lock {
+  padding: 0.35rem 0.9rem;
+  border: 2px solid color-mix(in srgb, var(--team) 50%, transparent);
+  border-radius: 999px;
+  color: var(--snow-muted);
+  font-size: var(--step-0);
+}
+
+.crack-lock--done {
+  border-color: var(--team);
+  background: color-mix(in srgb, var(--team) 25%, transparent);
+  color: var(--snow);
+}
+
+.crack-totals .crack-lock {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+/* ---------- The buddies' moods ---------- */
+
+.buddy {
+  display: block;
+  overflow: visible;
+}
+
+.buddy__body,
+.buddy__arms,
+.buddy__legs {
+  transform-box: view-box;
+  transform-origin: 60px 136px;
+}
+
+.buddy--idle .buddy__body,
+.buddy--idle .buddy__arms {
+  animation: buddy-bob 2.4s ease-in-out infinite;
+}
+
+.buddy--think .buddy__body,
+.buddy--think .buddy__arms {
+  animation: buddy-sway 3s ease-in-out infinite;
+}
+
+.buddy--happy {
+  animation: buddy-jump 700ms cubic-bezier(0.3, 0.7, 0.4, 1.4) 3;
+}
+
+.buddy--sad .buddy__body,
+.buddy--sad .buddy__arms {
+  transform: translateY(4px) scaleY(0.96);
+  filter: saturate(0.45);
+}
+
+.buddy__bubble {
+  animation: buddy-fizz 1.8s ease-in infinite;
+}
+
+.buddy__bubble--late {
+  animation-delay: 0.9s;
+}
+
+/* Stagger the cast so they don't bob in lockstep. */
+.crack-cast__member:nth-child(2) .buddy__body,
+.crack-card:nth-child(2) .buddy__body {
+  animation-delay: -0.6s;
+}
+
+.crack-cast__member:nth-child(3) .buddy__body,
+.crack-card:nth-child(3) .buddy__body {
+  animation-delay: -1.2s;
+}
+
+.crack-cast__member:nth-child(4) .buddy__body,
+.crack-card:nth-child(4) .buddy__body {
+  animation-delay: -1.8s;
+}
+
+@keyframes buddy-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes buddy-sway {
+  25% {
+    transform: rotate(-4deg);
+  }
+
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes buddy-jump {
+  40% {
+    transform: translateY(-18%) scale(1.05, 0.95);
+  }
+
+  70% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+}
+
+@keyframes buddy-fizz {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy,
+  .buddy__body,
+  .buddy__arms,
+  .buddy__bubble,
+  .crack-cast__member,
+  .crack-card__answer,
+  .crack-card__result {
+    animation: none;
+  }
+}

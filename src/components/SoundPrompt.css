@@ -1,0 +1,26 @@
+.sound-prompt {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 30;
+  padding: 0.6rem 1.3rem;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  background: var(--pine-950);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  color: var(--gold);
+  font-size: var(--step-0);
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: sound-prompt-pulse 2.4s ease-in-out infinite;
+  /* Clicks pass through to whatever is underneath; any click anywhere unlocks the sound. */
+  pointer-events: none;
+}
+
+@keyframes sound-prompt-pulse {
+  50% {
+    box-shadow:
+      0 10px 30px rgb(0 0 0 / 0.5),
+      0 0 0 6px rgb(233 185 73 / 0.25);
+  }
+}

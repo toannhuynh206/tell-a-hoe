@@ -1,0 +1,31 @@
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.topbar__remaining {
+  color: var(--snow-muted);
+  font-weight: 600;
+}
+
+.topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.topbar__picker {
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--team);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--team) 22%, transparent);
+  font-size: var(--step-0);
+  cursor: pointer;
+}
+
+.topbar__picker:hover {
+  background: color-mix(in srgb, var(--team) 35%, transparent);
+}

@@ -1,0 +1,152 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, var(--pine-700) 0%, var(--pine-800) 45%, var(--pine-950) 100%) fixed,
+    var(--pine-900);
+  color: var(--snow);
+  font-family: var(--font-ui);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  /* Young Serif ships one weight; never let the browser smear a fake bold over it. */
+  font-synthesis-weight: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.65em 1.25em;
+  border: 2px solid var(--snow-faint);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 120ms, border-color 120ms, transform 120ms;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--snow-muted);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--pine-950);
+  font-weight: 700;
+}
+
+.button--primary:hover:not(:disabled) {
+  background: #f3c95e;
+  border-color: #f3c95e;
+}
+
+.button--ghost {
+  border-color: transparent;
+  color: var(--snow-dim);
+}
+
+.button--ghost:hover:not(:disabled),
+.button--ghost[aria-pressed='true'] {
+  background: var(--snow-faint);
+  border-color: transparent;
+  color: var(--snow);
+}
+
+.button--small {
+  padding: 0.3em 0.75em;
+  font-size: var(--step--1);
+}
+
+/* ---------- Game layout ---------- */
+
+.game {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--gutter);
+  height: 100dvh;
+  padding: var(--gutter);
+}
+
+@media (max-width: 720px) {
+  .game {
+    height: auto;
+    min-height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

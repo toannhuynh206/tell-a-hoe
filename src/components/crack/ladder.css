@@ -1,0 +1,428 @@
+/* ---------- Math Ladder (the Daily Double) ---------- */
+
+.ladder-intro {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.4rem, 1.5vh, 1rem);
+  text-align: center;
+}
+
+.ladder-intro__badge {
+  padding: 0.25em 0.9em;
+  border-radius: 999px;
+  background: var(--cranberry-bright, #e35d6a);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  letter-spacing: 0.04em;
+  animation: ladder-pulse 1.6s ease-in-out infinite;
+}
+
+.ladder-intro__title {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0.05em 0.05em 0 var(--cranberry-edge);
+}
+
+.ladder-intro__buddy {
+  width: clamp(90px, 18vh, 170px);
+}
+
+.ladder-intro__rules {
+  max-width: 54ch;
+}
+
+.math-ladder {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  min-height: 0;
+}
+
+.math-ladder__head {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.math-ladder__clock {
+  color: var(--snow);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.math-ladder__clock--late {
+  color: var(--cranberry-bright, #e35d6a);
+  animation: ladder-pulse 1s ease-in-out infinite;
+}
+
+.math-ladder__result {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  animation: pop-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+.math-ladder__ladders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 4rem);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0;
+  width: min(900px, 100%);
+  list-style: none;
+}
+
+.ladder {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  justify-items: center;
+  gap: 0.3rem;
+  min-height: 0;
+}
+
+/* Two rails with rungs stacked from the bottom up. */
+.ladder__rails {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  width: clamp(80px, 11vw, 130px);
+  height: 100%;
+  min-height: 160px;
+  padding: 4px 0;
+  border-right: 6px solid #a8702c;
+  border-left: 6px solid #a8702c;
+  border-radius: 6px;
+}
+
+.ladder__rung {
+  height: 5px;
+  border-radius: 3px;
+  background: #c98b3c;
+  transition: background 200ms;
+}
+
+.ladder__rung--climbed {
+  background: color-mix(in srgb, var(--team) 70%, #fff);
+}
+
+/* The rung just reached flashes green. */
+.ladder__flash {
+  position: absolute;
+  right: -10px;
+  bottom: calc((var(--height) - 0.5) / var(--rungs) * 100%);
+  left: -10px;
+  height: 14px;
+  border-radius: 7px;
+  background: #3ddc84;
+  box-shadow: 0 0 18px #3ddc84;
+  animation: ladder-flash 700ms ease-out forwards;
+  pointer-events: none;
+}
+
+/* The climber sits on its rung and slides there, up a rung for a right answer, down for a slip. */
+.ladder__climber {
+  position: absolute;
+  bottom: calc(var(--height) / var(--rungs) * 100%);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  translate: -50% 0;
+  transition: bottom 320ms cubic-bezier(0.3, 0.8, 0.4, 1.3);
+}
+
+.ladder__climber-head {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--team);
+}
+
+.ladder__climber-body {
+  width: 30px;
+  height: 26px;
+  margin-top: -3px;
+  border: 3px solid #fff;
+  border-radius: 14px 14px 6px 6px;
+  background: var(--team);
+}
+
+/* Stuck: a wobble, so the room knows, without ever saying what the sum was. */
+.ladder--stuck .ladder__climber {
+  animation: ladder-wobble 600ms ease-in-out infinite;
+}
+
+.ladder--won .ladder__climber {
+  animation: buddy-jump 700ms cubic-bezier(0.3, 0.7, 0.4, 1.4) 4;
+}
+
+.ladder__score {
+  color: var(--team);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ladder__name {
+  color: var(--snow);
+  font-size: var(--step-0);
+  text-align: center;
+}
+
+.ladder--won .ladder__name {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ---------- Reactions: a pop for every climb, a squash for every slip ---------- */
+
+.ladder__climber-pose {
+  display: grid;
+  justify-items: center;
+  transform-origin: 50% 100%;
+}
+
+.ladder__climber-pose--up {
+  animation: ladder-hop 420ms cubic-bezier(0.3, 0.7, 0.4, 1.6);
+}
+
+.ladder__climber-pose--down,
+.ladder__climber-pose--oops {
+  animation: ladder-squash 520ms ease-out;
+}
+
+/* Climbing lights the whole ladder up for a moment. */
+.ladder__rails:has(.ladder__climber-pose--up) {
+  animation: ladder-glow 500ms ease-out;
+}
+
+.ladder__rails:has(.ladder__climber-pose--down),
+.ladder__rails:has(.ladder__climber-pose--oops) {
+  animation: ladder-shake 380ms ease-in-out;
+}
+
+.ladder__reaction {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ladder__pop {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  translate: -50% 0;
+  color: #3ddc84;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  white-space: nowrap;
+  text-shadow: 0 0 14px #3ddc84, 0.05em 0.05em 0 #0b3d22;
+  animation: ladder-pop-up 900ms cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards;
+}
+
+.ladder__reaction--big .ladder__pop {
+  color: var(--gold);
+  font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+  text-shadow: 0 0 20px var(--gold), 0.05em 0.05em 0 var(--cranberry-edge);
+}
+
+/* No red for a miss: a cool blue drop, so it reads "oops", not "wrong". */
+.ladder__reaction--down .ladder__pop,
+.ladder__reaction--oops .ladder__pop {
+  color: #8fd3ff;
+  text-shadow: 0 0 12px #2a7fc0, 0.05em 0.05em 0 #0d2f4a;
+  animation: ladder-pop-down 900ms ease-in forwards;
+}
+
+.ladder__spark {
+  position: absolute;
+  top: 10px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--team) 50%, #fff);
+  box-shadow: 0 0 10px var(--team);
+  rotate: var(--angle);
+  animation: ladder-spark 650ms ease-out forwards;
+}
+
+.ladder__reaction--big .ladder__spark {
+  background: var(--gold);
+  animation-duration: 900ms;
+}
+
+.ladder__score--pop {
+  animation: ladder-score 380ms cubic-bezier(0.3, 0.7, 0.4, 1.6);
+}
+
+@keyframes ladder-hop {
+  0% {
+    transform: scale(1, 1);
+  }
+
+  25% {
+    transform: translateY(-22px) scale(1.25, 0.85);
+  }
+
+  55% {
+    transform: translateY(-8px) scale(0.92, 1.12);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ladder-squash {
+  0% {
+    transform: translateY(-16px);
+  }
+
+  35% {
+    transform: scale(1.35, 0.6);
+  }
+
+  65% {
+    transform: scale(0.9, 1.1);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ladder-glow {
+  40% {
+    filter: drop-shadow(0 0 16px var(--team)) brightness(1.4);
+  }
+}
+
+@keyframes ladder-shake {
+  20% {
+    translate: -7px 0;
+  }
+
+  40% {
+    translate: 6px 0;
+  }
+
+  60% {
+    translate: -4px 0;
+  }
+
+  80% {
+    translate: 2px 0;
+  }
+}
+
+@keyframes ladder-pop-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.3);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(1);
+  }
+}
+
+@keyframes ladder-pop-down {
+  0% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(70px) scale(0.8);
+  }
+}
+
+@keyframes ladder-spark {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(70px) scale(0.3);
+  }
+}
+
+@keyframes ladder-score {
+  40% {
+    transform: scale(1.5);
+  }
+}
+
+@keyframes ladder-flash {
+  from {
+    opacity: 1;
+    transform: scaleX(1.2);
+  }
+
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ladder-wobble {
+  25% {
+    rotate: -10deg;
+  }
+
+  75% {
+    rotate: 10deg;
+  }
+}
+
+@keyframes ladder-pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ladder-intro__badge,
+  .math-ladder__clock--late,
+  .ladder__flash,
+  .ladder--stuck .ladder__climber,
+  .ladder--won .ladder__climber,
+  .ladder__climber-pose,
+  .ladder__rails,
+  .ladder__spark,
+  .ladder__score--pop {
+    animation: none;
+  }
+
+  .ladder__pop {
+    animation-duration: 1.2s;
+    animation-timing-function: linear;
+  }
+
+  .ladder__climber {
+    transition: none;
+  }
+}

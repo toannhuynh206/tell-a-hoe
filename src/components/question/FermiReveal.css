@@ -1,0 +1,239 @@
+.fermi-result {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.fermi-reveal {
+  width: min(1040px, 100%);
+  margin: 0;
+  padding: 0 2.5rem;
+}
+
+/* Room above the line for three lanes of pins, and below it for the answer. */
+.fermi-line {
+  position: relative;
+  height: 168px;
+  margin-bottom: 58px;
+  border-bottom: 4px solid var(--snow-dim);
+  border-radius: 2px;
+}
+
+.fermi-line__tick {
+  position: absolute;
+  bottom: -10px;
+  width: 2px;
+  height: 16px;
+  background: var(--snow-muted);
+  translate: -50% 0;
+}
+
+.fermi-line__tick-label {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/* ---------- Team guesses ---------- */
+
+.fermi-pin {
+  position: absolute;
+  bottom: -9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% 0;
+  animation: pin-drop 560ms cubic-bezier(0.25, 1.4, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 700ms);
+}
+
+.fermi-pin__label {
+  display: grid;
+  justify-items: center;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--team);
+  border-radius: 12px;
+  background: var(--pine-900);
+  color: var(--team);
+  font-size: var(--step--1);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.fermi-pin__label strong {
+  color: var(--snow);
+  font-size: var(--step-1);
+  font-weight: 400;
+}
+
+.fermi-pin__detail {
+  color: var(--snow-muted);
+  font-size: 0.72rem;
+  animation: fade-in 400ms ease-out both;
+  animation-delay: calc(var(--answer-delay) + 300ms);
+}
+
+/* Each team gets its own lane height so close guesses don't cover each other. */
+.fermi-pin__stem {
+  width: 3px;
+  height: calc(14px + var(--lane) * 44px);
+  background: var(--team);
+}
+
+.fermi-pin__dot {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--pine-900);
+  border-radius: 50%;
+  background: var(--team);
+}
+
+.fermi-pin--closest .fermi-pin__label {
+  animation: pin-win 900ms ease-out both;
+  animation-delay: calc(var(--answer-delay) + 500ms);
+}
+
+.fermi-pin--closest .fermi-pin__detail {
+  color: var(--gold);
+  font-size: var(--step--1);
+}
+
+/* ---------- The real answer ---------- */
+
+.fermi-answer {
+  position: absolute;
+  top: calc(100% - 22px);
+  display: grid;
+  justify-items: center;
+  translate: -50% 0;
+  animation: answer-land 700ms cubic-bezier(0.25, 1.5, 0.5, 1) both;
+  animation-delay: var(--answer-delay);
+}
+
+.fermi-answer__star {
+  color: var(--gold);
+  font-size: 2.6rem;
+  line-height: 1;
+  text-shadow: 0 0 18px rgb(233 185 73 / 0.7);
+}
+
+.fermi-answer__label {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.fermi-answer__unit {
+  font-family: var(--font-ui);
+  font-size: var(--step--1);
+}
+
+.fermi-reveal__missing {
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    translate: -50% -120px;
+  }
+}
+
+@keyframes answer-land {
+  from {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -90deg;
+  }
+}
+
+@keyframes pin-win {
+  0% {
+    box-shadow: 0 0 0 0 var(--gold);
+  }
+  40% {
+    scale: 1.18;
+    box-shadow: 0 0 0 6px var(--gold);
+  }
+  100% {
+    scale: 1.08;
+    box-shadow: 0 0 0 4px var(--gold);
+  }
+}
+
+/* ---------- Who was closest ---------- */
+
+.fermi-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  animation: pop-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  animation-delay: calc(var(--answer-delay) + 500ms);
+}
+
+.fermi-callout__who {
+  color: var(--team, var(--snow));
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.fermi-callout__how {
+  color: var(--snow-dim);
+  font-size: var(--step-1);
+}
+
+/* ---------- Napkin math ---------- */
+
+.napkin {
+  width: min(760px, 100%);
+  padding: 0.6rem 1.4rem 0.8rem 3rem;
+  border-radius: 4px;
+  /* Ruled paper with a red margin line, like a diner napkin or notepad. */
+  background:
+    linear-gradient(90deg, transparent 2.2rem, rgb(224 71 95 / 0.55) 2.2rem, rgb(224 71 95 / 0.55) calc(2.2rem + 2px), transparent calc(2.2rem + 2px)),
+    repeating-linear-gradient(#fbf7ee 0 33px, #d5e3ee 33px 34px);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.4);
+  color: var(--pine-900);
+  text-align: left;
+  margin-bottom: 0.6rem;
+  rotate: -0.6deg;
+  animation: fade-in 400ms ease-out both;
+  animation-delay: calc(var(--answer-delay) + 900ms);
+}
+
+.napkin__title {
+  color: var(--cranberry);
+  font-size: var(--step-0);
+  line-height: 34px;
+}
+
+.napkin__steps {
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+}
+
+.napkin__step {
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+  line-height: 34px;
+  animation: napkin-write 450ms ease-out both;
+  animation-delay: calc(var(--answer-delay) + 1300ms + var(--step) * 700ms);
+}
+
+@keyframes napkin-write {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}

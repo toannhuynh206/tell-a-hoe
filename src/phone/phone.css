@@ -1,0 +1,563 @@
+/* Phone controller: one column, big touch targets, the team's color as the accent. */
+
+.phone {
+  --team: var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.25rem 16px 2rem;
+}
+
+.phone > .wordmark {
+  align-self: center;
+}
+
+.phone__banner {
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: var(--snow-faint);
+  color: var(--snow-dim);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.phone__banner--problem {
+  background: rgb(224 71 95 / 0.22);
+  color: var(--snow);
+}
+
+.phone__message {
+  color: var(--snow-dim);
+  font-size: var(--step-1);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.phone__big {
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.phone__hint {
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+/* ---------- Pick team ---------- */
+
+.pick {
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+}
+
+.pick__heading {
+  font-size: var(--step-1);
+}
+
+.pick__teams {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick__team {
+  width: 100%;
+  min-height: 64px;
+  border: 2px solid var(--team);
+  border-left-width: 10px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--team) 14%, transparent);
+  font-size: var(--step-1);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pick__team:active {
+  background: color-mix(in srgb, var(--team) 30%, transparent);
+}
+
+/* ---------- Team header ---------- */
+
+.phone-team {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border-left: 10px solid var(--team);
+  border-radius: 16px;
+  background: rgb(7 26 19 / 0.75);
+}
+
+.phone-team__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.phone-team__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--team);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.phone-team__rename {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.phone-team__rename input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5em 0.7em;
+  border: 2px solid var(--team);
+  border-radius: 10px;
+  background: var(--pine-800);
+  font-size: 1.125rem; /* 18px+ stops iOS zooming into the field */
+  font-weight: 700;
+}
+
+.phone-team__score {
+  color: var(--snow-dim);
+}
+
+.phone-team__place {
+  margin-left: 0.75rem;
+  padding: 0.05em 0.5em;
+  border-radius: 999px;
+  background: var(--snow-faint);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.phone-team__score strong {
+  color: var(--snow);
+  font-size: var(--step-1);
+}
+
+.phone-team__leave {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--snow-muted);
+  font-size: var(--step--1);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Question ---------- */
+
+.phone-question {
+  display: grid;
+  gap: 1rem;
+}
+
+.phone-question__meta {
+  color: var(--snow-muted);
+  font-size: var(--step-0);
+  font-weight: 700;
+  text-align: center;
+}
+
+.phone-question__prompt {
+  font-size: var(--step-1);
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.phone-question__clues {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.2);
+  color: var(--snow-dim);
+  list-style: none;
+}
+
+/* ---------- Your turn ---------- */
+
+.phone__floor {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--team);
+  color: var(--pine-950);
+}
+
+/* ---------- Typed answers ---------- */
+
+.answer {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.answer__label {
+  font-weight: 700;
+}
+
+.answer__input {
+  width: 100%;
+  padding: 0.6em 0.8em;
+  border: 2px solid var(--team);
+  border-radius: 12px;
+  background: var(--pine-800);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.answer__input[aria-invalid='true'] {
+  border-color: var(--cranberry-bright);
+}
+
+.answer__error {
+  color: var(--cranberry-bright);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.answer__submit {
+  min-height: 56px;
+  font-size: var(--step-1);
+}
+
+/* ---------- Results ---------- */
+
+.result {
+  display: grid;
+  gap: 1rem;
+}
+
+.result__answer {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.result__answer .phone__hint {
+  font-family: var(--font-ui);
+}
+
+.result--right {
+  color: var(--team);
+}
+
+.result--wrong {
+  color: var(--snow-dim);
+}
+
+/* ---------- Final ---------- */
+
+.phone__final {
+  display: grid;
+  gap: 1rem;
+}
+
+.phone__standings {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phone__standings li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  border-left: 8px solid var(--team);
+  border-radius: 10px;
+  background: rgb(7 26 19 / 0.75);
+  font-weight: 700;
+}
+
+/* ---------- Sled Race points ---------- */
+
+.sled-score {
+  color: var(--snow-dim);
+  text-align: center;
+}
+
+.sled-score strong {
+  color: var(--team);
+  font-size: var(--step-1);
+  font-weight: 400;
+}
+
+/* ---------- Napkin math ---------- */
+
+.phone-napkin {
+  display: grid;
+  margin: 0;
+  padding: 0 1rem 0 2rem;
+  border-radius: 6px;
+  background: repeating-linear-gradient(#fbf7ee 0 27px, #d9e6ef 27px 28px);
+  color: var(--pine-900);
+  font-size: var(--step--1);
+  /* Matches the 28px ruling so every line of text sits on a line of the napkin. */
+  line-height: 28px;
+  rotate: -1deg;
+}
+
+/* ---------- Daily Tens ---------- */
+
+.tens-phone__status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--step-1);
+}
+
+.tens-life {
+  color: var(--cranberry-bright);
+}
+
+.tens-life--lost {
+  color: var(--snow-faint);
+}
+
+.tens-phone__status strong {
+  color: var(--team);
+  font-weight: 400;
+}
+
+/* The guess picker: a search box, a scrolling grid of big tap targets, then Lock it in. */
+.tens-pick {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tens-pick__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  max-height: 46dvh;
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.18);
+}
+
+.tens-pick__search {
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.tens-pick__empty {
+  grid-column: 1 / -1;
+  margin: 0.5rem;
+  color: var(--snow-muted);
+  text-align: center;
+}
+
+.tens-pick__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 0.65rem;
+  border: 2px solid rgb(255 255 255 / 0.14);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--snow);
+  font-size: 1rem;
+  line-height: 1.15;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 120ms,
+    border-color 120ms;
+}
+
+.tens-pick__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tens-pick__option:has(input:checked) {
+  border-color: var(--team);
+  background: color-mix(in srgb, var(--team) 40%, transparent);
+  font-weight: 700;
+}
+
+.tens-pick__option:has(input:focus-visible) {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.tens-pick__option--found {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tens-pick__lock {
+  overflow-wrap: anywhere;
+}
+
+.tens-phone__list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tens-phone__slot {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--snow-muted);
+}
+
+.tens-phone__slot--found {
+  background: color-mix(in srgb, var(--team) 28%, transparent);
+  color: var(--snow);
+}
+
+.tens-phone__rank {
+  width: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Trivia Crack ---------- */
+
+.crack-phone__form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.crack-phone__field {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.6rem 0.7rem 0.7rem;
+  border-left: 5px solid var(--subject);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--subject) 14%, transparent);
+}
+
+.crack-phone__subject {
+  color: var(--subject);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.crack-phone__prompt {
+  color: var(--snow);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.crack-phone__input {
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.crack-phone__hint {
+  text-align: center;
+}
+
+.crack-phone__mine,
+.crack-phone__results {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crack-phone__mine li,
+.crack-phone__results li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem 0.7rem;
+  border-left: 5px solid var(--subject);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.crack-phone__answer {
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.crack-phone__line {
+  color: var(--snow-muted);
+}
+
+.crack-phone__results .crack-phone__won {
+  background: color-mix(in srgb, var(--team) 30%, transparent);
+}
+
+.crack-phone__won .crack-phone__line {
+  color: var(--snow);
+  font-weight: 700;
+}
+
+.crack-phone__aloud {
+  color: var(--gold);
+}
+
+/* ---------- Math Ladder ---------- */
+
+.ladder-pad {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ladder-pad__top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--team);
+  font-size: var(--step-1);
+}
+
+.ladder-pad__clock {
+  color: var(--snow);
+  font-variant-numeric: tabular-nums;
+}
+
+.ladder-pad__sum {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 14vw, 4rem);
+  line-height: 1;
+  text-align: center;
+}
+
+.ladder-pad__input {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.ladder-pad__hint {
+  min-height: 1.4em;
+  color: var(--snow-dim);
+  text-align: center;
+}

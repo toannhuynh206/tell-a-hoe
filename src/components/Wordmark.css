@@ -1,0 +1,40 @@
+/* Retro greeting-card lettering: snow fill with stacked cranberry and gold offsets. */
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  color: var(--snow);
+  transform: rotate(-3deg);
+}
+
+.wordmark__line {
+  text-shadow:
+    0.04em 0.04em 0 var(--cranberry),
+    0.08em 0.08em 0 var(--gold);
+}
+
+.wordmark__joiner {
+  font-size: 0.45em;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.wordmark--large {
+  font-size: clamp(2.5rem, min(10vw, 10vh), 7.5rem);
+}
+
+.wordmark--small {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.3em;
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+
+.wordmark--small .wordmark__joiner {
+  font-size: 0.7em;
+}

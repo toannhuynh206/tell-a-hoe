@@ -1,0 +1,134 @@
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.team {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: clamp(0.6rem, 1.4vh, 1rem) clamp(0.9rem, 1.6vw, 1.4rem);
+  border: 2px solid var(--snow-faint);
+  border-left: 8px solid var(--team);
+  border-radius: 14px;
+  background: rgb(7 26 19 / 0.7);
+  backdrop-filter: blur(4px);
+  transition: border-color 300ms, box-shadow 300ms;
+}
+
+.team__phone {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--team);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--team) 25%, transparent);
+}
+
+.team--leading {
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  border-left-color: var(--team);
+  box-shadow: 0 0 28px rgb(233 185 73 / 0.18);
+}
+
+.team__name {
+  overflow: hidden;
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team__star {
+  margin-right: 0.35em;
+  color: var(--gold);
+}
+
+.team__picking {
+  margin-left: 0.6em;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  background: var(--team);
+  color: var(--pine-950);
+  font-size: var(--step--1);
+  vertical-align: middle;
+}
+
+.team__name-input {
+  min-width: 0;
+  padding: 0.25em 0.5em;
+  border: 2px solid var(--team);
+  border-radius: 8px;
+  background: var(--pine-800);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.team__score {
+  color: var(--snow);
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-align: right;
+}
+
+.team__score--negative {
+  color: var(--cranberry-bright);
+}
+
+.team__delta {
+  position: absolute;
+  top: -0.4rem;
+  right: 1rem;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: var(--team);
+  color: var(--pine-950);
+  font-size: var(--step-1);
+  font-weight: 800;
+  pointer-events: none;
+  animation: delta-float 1600ms ease-out forwards;
+}
+
+.team__delta--down {
+  background: var(--cranberry-bright);
+  color: var(--snow);
+}
+
+.team__adjust {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.5rem;
+}
+
+@keyframes delta-float {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.1);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+@media (max-width: 720px) {
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+}
